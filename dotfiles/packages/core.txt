@@ -1,0 +1,53 @@
+# Core packages for this desktop (install.sh default). Full snapshot: pacman.txt / aur.txt.
+# Compositor + shell + login
+hyprland
+hypridle
+hyprpolkitagent
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+xdg-utils
+noctalia
+noctalia-greeter
+greetd
+# Terminal + shell
+kitty
+fish
+starship
+eza
+zoxide
+fzf
+fd
+jq
+yazi
+btop
+htop
+fastfetch
+# Wayland tools
+grim
+slurp
+wl-clipboard
+cliphist
+brightnessctl
+playerctl
+# Audio / network / bluetooth / power
+pipewire
+pipewire-alsa
+pipewire-jack
+pipewire-pulse
+wireplumber
+networkmanager
+bluez
+bluez-utils
+power-profiles-daemon
+# Fingerprint (optional hardware; harmless without a reader)
+fprintd
+# Qt theming + fonts
+qt5-wayland
+qt6-wayland
+qt6ct
+noto-fonts-emoji
+ttf-jetbrains-mono-nerd
+# Misc
+git
+github-cli
+python

@@ -56,6 +56,8 @@ networkmanager
 ninja
 noctalia
 noctalia-greeter
+noto-fonts
+noto-fonts-cjk
 noto-fonts-emoji
 pipewire
 pipewire-alsa
