@@ -28,6 +28,9 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("noctalia")
     -- Runs in the tray so the Firefox extension can unlock with fingerprint
     hl.exec_cmd("bitwarden-desktop --start-minimized")
+    hl.exec_cmd("kdeconnectd")
+    -- Shared OpenCode background service (127.0.0.1:49374); tailscale serve exposes it to the tailnet
+    hl.exec_cmd(os.getenv("HOME") .. "/.opencode/bin/opencode service start")
 end)
 
 -- ── Look and input ───────────────────────────────────────────────────────────
