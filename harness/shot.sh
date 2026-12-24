@@ -1,11 +1,15 @@
 #!/usr/bin/env bash
 # Screenshot Noctalia with a given config, in a headless container.
-#   ./shot.sh [config-dir] [out-dir] [steps-file]
+#   ./shot.sh [config-dir|live] [out-dir] [steps-file]
 #   config-dir : folder with config.toml (default: Noctalia's stock example)
+#   live       : the live config (~/.config/noctalia/config.toml, or the repo's
+#                dotfiles/home/.config/noctalia/config.toml when not on the PC),
+#                plus the theme fonts from ../theme (what the PC runs)
 #   out-dir    : where PNGs and logs land (default: ./out/<timestamp>)
 #   env RES=3840x2160 SETTLE=3 READY_TIMEOUT=60 (see inner.sh)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
+REPO="$(cd "$HERE/.." && pwd)"
 BUNDLE="$HERE/../.bundle"
 [ -x "$BUNDLE/noctalia" ] || { echo "no bundle, run ./setup.sh first"; exit 1; }
 
@@ -22,6 +26,14 @@ STEPS="${3:-}"
 if [ -z "$CFG" ]; then
   CFG="$(mktemp -d)"
   cp "$BUNDLE/example.toml" "$CFG/config.toml"
+elif [ "$CFG" = live ]; then
+  # Stage a copy: the container mounts the folder read-write and chmods it.
+  LIVE="${LIVE_CONFIG:-$HOME/.config/noctalia/config.toml}"
+  [ -f "$LIVE" ] || LIVE="$REPO/dotfiles/home/.config/noctalia/config.toml"
+  CFG="$(mktemp -d)"
+  cp "$LIVE" "$CFG/config.toml"
+  cp -r "$REPO/theme/fonts" "$CFG/fonts"
+  echo "Config: $LIVE"
 fi
 CFG="$(cd "$CFG" && pwd)"
 mkdir -p "$OUT"; OUT="$(cd "$OUT" && pwd)"; chmod 777 "$OUT"; chmod -R a+rwX "$CFG"

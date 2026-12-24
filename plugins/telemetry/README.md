@@ -68,8 +68,7 @@ your `[widget.*]` instances).
 Needs plugin API 46 (check `noctalia --version`; v5.4.1 or newer). Tools:
 `pacman -Q networkmanager bluez-utils wireplumber` (brightnessctl optional).
 
-1. `theme/config.toml` in this repo already enables the plugin and binds the
-   clock. If you keep your own config instead, copy these parts:
+1. Enable the plugin and bind the clock in `~/.config/noctalia/config.toml`:
 
    ```toml
    [widget.clock.actions]

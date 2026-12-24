@@ -5,8 +5,8 @@ Captured 2026-11-05 with:
 
 ```bash
 cd harness
-RES=1920x1080 ./shot.sh ../theme out/baseline steps/baseline.txt   # 00–49
-RES=1920x1080 ./shot.sh ../theme out/lock steps/lock.txt           # → 50-lock-dark.png
+RES=1920x1080 ./shot.sh live out/baseline steps/baseline.txt   # 00–49
+RES=1920x1080 ./shot.sh live out/lock steps/lock.txt           # → 50-lock-dark.png
 ```
 
 Also published as a gallery artifact: https://claude.ai/artifact/PnZgup7HXW45u9JDCtSYuW

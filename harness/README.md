@@ -17,9 +17,9 @@ container (Ubuntu 26.04)
 cd harness
 ./setup.sh                                    # once per session, ~5 min (images) + seconds (bundle)
 ./shot.sh                                     # stock example.toml, desktop only
-./shot.sh ../theme                            # the repo's theme (theme/config.toml)
-./shot.sh ../theme out/run1 steps/panels.txt  # also panels + lock screen
-RES=1920x1080 ./shot.sh ../theme              # faster, lower-res (default 3840x2160)
+./shot.sh live                                # the live config (~/.config/noctalia/config.toml)
+./shot.sh live out/run1 steps/panels.txt      # also panels + lock screen
+RES=1920x1080 ./shot.sh live                  # faster, lower-res (default 3840x2160)
 ```
 
 Each run writes to `out/<timestamp>/` (or the folder you pass):
