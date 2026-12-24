@@ -1,0 +1,7 @@
+#!/bin/sh
+# Task manager for workspace 5 (Hyprland rule matches kitty class "taskmgr").
+# Prefers btop (short program names, f = filter, k = kill selected); falls back to htop.
+if command -v btop >/dev/null 2>&1; then
+    exec btop
+fi
+exec htop

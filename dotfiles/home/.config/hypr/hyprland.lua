@@ -8,6 +8,7 @@ hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 }) --
 
 -- ── Programs ─────────────────────────────────────────────────────────────────
 local terminal = "kitty"          -- NUC: foot (not installed here)
+local taskmgr  = "kitty --class taskmgr --title 'Task Manager' " .. os.getenv("HOME") .. "/.local/bin/taskmgr"
 local browser  = "zen-browser"
 local files    = "kitty --class yazi --title Yazi -e yazi"
 
@@ -31,6 +32,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("kdeconnectd")
     -- Shared OpenCode background service (127.0.0.1:49374); tailscale serve exposes it to the tailnet
     hl.exec_cmd(os.getenv("HOME") .. "/.opencode/bin/opencode service start")
+    -- Task manager pinned to workspace 5 (see "taskmgr" rules below)
+    hl.exec_cmd(taskmgr)
 end)
 
 -- ── Look and input ───────────────────────────────────────────────────────────
@@ -124,6 +127,15 @@ hl.window_rule({
     rounding = 15,
     xray = 0,   -- blur the windows behind it too, not just the wallpaper
 })
+
+-- Task manager (btop in kitty, ~/.local/bin/taskmgr) lives on workspace 5.
+-- Started at login; if it's closed, going to an empty workspace 5 starts it again.
+hl.window_rule({
+    name  = "taskmgr-workspace-5",
+    match = { class = "^taskmgr$" },
+    workspace = "5 silent",
+})
+hl.workspace_rule({ workspace = "5", on_created_empty = taskmgr })
 
 -- Ignore maximize requests from apps; fix XWayland drag glitches.
 hl.window_rule({ name = "suppress-maximize-events", match = { class = ".*" }, suppress_event = "maximize" })

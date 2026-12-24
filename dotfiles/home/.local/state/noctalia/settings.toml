@@ -72,7 +72,7 @@ shell_mode = "dark"
 source = "wallpaper"
 
     [theme.templates]
-    builtin_ids = [ "hyprland", "kitty", "qt" ]
+    builtin_ids = [ "btop", "hyprland", "kitty", "qt" ]
     community_ids = [ "claude-code", "hermes", "zen-browser" ]
 
 [wallpaper.default]
