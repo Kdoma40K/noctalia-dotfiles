@@ -30,8 +30,9 @@ hl.on("hyprland.start", function()
     -- Runs in the tray so the Firefox extension can unlock with fingerprint
     hl.exec_cmd("bitwarden-desktop --start-minimized")
     hl.exec_cmd("kdeconnectd")
-    -- Shared OpenCode background service (127.0.0.1:49374); tailscale serve exposes it to the tailnet
-    hl.exec_cmd(os.getenv("HOME") .. "/.opencode/bin/opencode service start")
+    -- Hermes gateway + Webapp (127.0.0.1:9120): systemd user service (enabled, linger on) already starts it at boot;
+    -- this just makes sure it is up once the session starts. tailscale serve exposes it to the tailnet.
+    hl.exec_cmd("systemctl --user start hermes-gateway")
     -- Task manager pinned to workspace 5 (see "taskmgr" rules below)
     hl.exec_cmd(taskmgr)
 end)
