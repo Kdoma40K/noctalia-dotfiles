@@ -16,15 +16,19 @@ Paths under `home/` mirror `~`, `etc/` mirrors `/etc`. To restore a file, copy i
 | `home/.local/state/noctalia/settings.toml` | Noctalia GUI settings (win over config.toml): wallpaper, plugins, templates, dock |
 | `home/.config/hypr/hyprland.lua` | Hyprland: gaps, blur, rules, autostart, env |
 | `home/.config/hypr/custom/noctalia-blur.lua` | Blur layer rules behind Noctalia surfaces |
-| `home/.config/kitty/kitty.conf` | Kitty terminal (opacity 0.80) |
+| `home/.config/kitty/kitty.conf` | Kitty terminal (opacity 0.55, colors from Noctalia), Ctrl+Shift+C handoff to Hermes |
 | `home/.config/foot/foot.ini` | Foot terminal |
 | `home/.config/fish/config.fish` | Fish shell: starship prompt, eza aliases |
+| `home/.config/fish/functions/hermes.fish` | `hermes` wrapper: sets kitty var `in_hermes` so Ctrl+Shift+C copies the TUI selection |
 | `home/.config/starship.toml` | Starship prompt |
 | `home/.config/qt5ct/qt5ct.conf`, `qt6ct/qt6ct.conf` | Qt app theming |
 | `home/.config/mimeapps.list` | Default apps |
 | `home/.config/gh/config.yml` | GitHub CLI settings (no tokens) |
 | `home/.config/zen/profile/` | Zen browser glass: `user.js`, `chrome/userChrome.css`, `userContent.css` |
 | `home/.local/bin/brightness-step` | Brightness keys: 5% steps, 1% steps below 5%, floor 1% |
+| `home/.local/bin/taskmgr` | Task manager on workspace 5: btop (htop fallback) in a `taskmgr`-class kitty |
+| `home/.config/btop/btop.conf` | btop: Noctalia colors, transparent background, process list sorted by CPU |
+| `home/.config/htop/htoprc` | htop: short program names (no full paths), userland threads hidden |
 | `home/.local/share/applications/yazi.desktop` | Yazi launcher entry (file manager) |
 | `etc/greetd/config.toml` | Login screen: greetd running noctalia-greeter |
 | `packages/pacman.txt`, `packages/aur.txt` | Explicitly installed packages |
