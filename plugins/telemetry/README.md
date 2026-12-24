@@ -82,11 +82,11 @@ Needs plugin API 46 (check `noctalia --version`; v5.4.1 or newer). Tools:
    [[plugins.source]]
    name     = "kunu-dev"
    kind     = "path"
-   location = "~/test-noc/plugins"   # wherever you cloned the repo
+   location = "~/Projects/git_projects/noctalia-dotfiles/plugins"   # wherever you cloned the repo
    enabled  = true
    ```
 
-2. Fix `location` if the repo isn't at `~/test-noc`.
+2. Fix `location` if the repo isn't at `~/Projects/git_projects/noctalia-dotfiles`.
 
 Edits to `.luau` files hot-reload. Logs: `~/.cache/noctalia/noctalia.log`.
 

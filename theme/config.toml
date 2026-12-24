@@ -671,5 +671,5 @@ enabled = ["kunu/telemetry"]
 [[plugins.source]]
 name     = "kunu-dev"
 kind     = "path"
-location = "~/test-noc/plugins"   # wherever this repo is cloned on the PC
+location = "~/Projects/git_projects/noctalia-dotfiles/plugins"   # wherever this repo is cloned on the PC
 enabled  = true

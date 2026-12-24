@@ -1,2 +1,2 @@
-# test-noc
-It’s kind magic, but a test harness for quick screenshots to test out noctalia 
+# noctalia-dotfiles
+My daily-driver Hyprland desktop: Noctalia shell (replacing Quickshell), kitty and dotfiles, with plugins and a screenshot test harness.

@@ -204,7 +204,7 @@ hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = tr
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true, description = "Next track" })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true, description = "Previous track" })
 -- SUPER + SHIFT + A : swap AirPods. Connected here -> release to iPhone; otherwise pull them to the laptop.
-hl.bind("SUPER + SHIFT + A", hl.dsp.exec_cmd("python3 $HOME/Projects/git_projects/test-noc/plugins/airpods-handoff/airpods-handoff.py swap"),
+hl.bind("SUPER + SHIFT + A", hl.dsp.exec_cmd("python3 $HOME/Projects/git_projects/noctalia-dotfiles/plugins/airpods-handoff/airpods-handoff.py swap"),
     { description = "AirPods: swap laptop/iPhone" })
 
 -- 6. Screenshot
