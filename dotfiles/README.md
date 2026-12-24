@@ -26,7 +26,7 @@ Paths under `home/` mirror `~`, `etc/` mirrors `/etc`. To restore a file, copy i
 | `home/.config/gh/config.yml` | GitHub CLI settings (no tokens) |
 | `home/.config/zen/profile/` | Zen browser glass: `user.js`, `chrome/userChrome.css`, `userContent.css` |
 | `home/.local/bin/brightness-step` | Brightness keys: 5% steps, 1% steps below 5%, floor 1% |
-| `home/.local/bin/taskmgr` | Task manager on workspace 5: btop (htop fallback) in a `taskmgr`-class kitty |
+| `home/.local/bin/taskmgr` | Task manager on workspace 5: btop in a `taskmgr`-class kitty |
 | `home/.config/btop/btop.conf` | btop: Noctalia colors, transparent background, process list sorted by CPU |
 | `home/.config/htop/htoprc` | htop: short program names (no full paths), userland threads hidden |
 | `home/.local/share/applications/yazi.desktop` | Yazi launcher entry (file manager) |
