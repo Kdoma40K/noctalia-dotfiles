@@ -19,6 +19,7 @@ FILES=(
   "home/.config/kitty/kitty.conf            $HOME/.config/kitty/kitty.conf"
   "home/.config/foot/foot.ini               $HOME/.config/foot/foot.ini"
   "home/.config/fish/config.fish            $HOME/.config/fish/config.fish"
+  "home/.config/fish/functions/hermes.fish  $HOME/.config/fish/functions/hermes.fish"
   "home/.config/starship.toml               $HOME/.config/starship.toml"
   "home/.config/mimeapps.list               $HOME/.config/mimeapps.list"
   "home/.config/qt5ct/qt5ct.conf            $HOME/.config/qt5ct/qt5ct.conf"
