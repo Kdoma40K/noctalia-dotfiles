@@ -1,7 +1,7 @@
 # Noctalia test harness
 
 Renders Noctalia v5 with a given config inside a container, with no GPU and no
-monitor, and saves screenshots. Used to check the NASA-punk theme from Claude's
+monitor, and saves screenshots. Used to check the frosted telemetry theme from Claude's
 cloud workspace (or any Linux box with Docker).
 
 ```

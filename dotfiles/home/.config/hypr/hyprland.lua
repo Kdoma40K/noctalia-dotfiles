@@ -59,7 +59,7 @@ hl.config({
         blur = {
             enabled = true,
             xray = true,        -- blur only the wallpaper, not windows behind
-            variant = 1,        -- frost (0 kawase, 1 frost, 8 acrylic, 10 haze; see theme/hypr/blur-try.sh)
+            variant = 1,        -- frost (0 kawase, 1 frost, 8 acrylic, 10 haze)
             size = 3,           -- blur radius; small keeps it light frosted glass, not fog
             passes = 3,
             noise = 0.05,       -- grain so the frost reads as a material
@@ -92,7 +92,7 @@ hl.config({
 -- Laptop: three-finger swipe between workspaces
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
--- Blur behind Noctalia's surfaces (from theme/hypr/noctalia-blur.lua).
+-- Blur behind Noctalia's surfaces (custom/noctalia-blur.lua).
 hl.layer_rule({
     name = "noctalia",
     match = {

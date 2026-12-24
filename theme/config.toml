@@ -163,7 +163,6 @@ recursive                  = true    # include subdirectories when picking rando
 [theme]
 mode   = "dark"                     # dark | light | auto
 source = "wallpaper"                # frosted telemetry: accent from the wallpaper (round 8 + harness run 1)
-custom_palette = "nasapunk"
 builtin = "Noctalia"               # Ayu | Catppuccin | Dracula | Eldritch | Gruvbox |
                                     # Kanagawa | Noctalia | Nord | Rosé Pine | Tokyo-Night
 # community_palette = "Noctalia"    # fetched from api.noctalia.dev, cached locally

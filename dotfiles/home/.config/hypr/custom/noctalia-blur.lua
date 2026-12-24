@@ -1,5 +1,5 @@
--- NASA-punk: "soft" Noctalia panels and foot, with more diffusion than Noctalia's defaults.
--- Copy to ~/.config/hypr/custom/noctalia-blur.lua and load it from your Hyprland Lua config.
+-- Frosted telemetry: "soft" Noctalia panels and foot, with more diffusion than Noctalia's defaults.
+-- Lives at ~/.config/hypr/custom/noctalia-blur.lua, loaded from hyprland.lua.
 --
 -- Noctalia draws the panels with some alpha (shell.panel.transparency_mode = "soft",
 -- bar background_opacity = 0.85, foot alpha = 0.90). Hyprland, not Noctalia, blurs what
