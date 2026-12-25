@@ -73,7 +73,7 @@ source = "wallpaper"
 
     [theme.templates]
     builtin_ids = [ "btop", "gtk3", "gtk4", "hyprland", "kitty", "qt" ]
-    community_ids = [ "claude-code", "hermes", "zen-browser" ]
+    community_ids = [ "claude-code", "hermes", "karere", "zen-browser" ]
 
 [wallpaper.default]
 path = "/home/kdoma/Pictures/Wallpapers/plane.jpg"
