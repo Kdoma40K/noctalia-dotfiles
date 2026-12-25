@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # brightness-step up|down
-# Levels (%): ... 15 10 5 4 3 2 1 0.5 0.25 0.15 — 5% steps above 5%, 1% steps
-# down to 1%, then fine steps below. Never lower than 0.15% (0% is a black screen).
+# Levels (%): ... 15 10 5 4 3 2 1 0.5 0.25 0.15 0.1 0.05 0.025 0.01 — 5% steps
+# above 5%, 1% steps down to 1%, then fine steps below. Never lower than 0.01%
+# (0% is a black screen).
 # Sets through Noctalia so its on-screen popup shows.
 dev=/sys/class/backlight/intel_backlight
 cur=$(<"$dev/brightness"); max=$(<"$dev/max_brightness")
 new=$(awk -v c="$cur" -v m="$max" -v dir="$1" 'BEGIN {
   p = c * 100 / m
-  n = split("0.15 0.25 0.5 1 2 3 4 5", L, " ")
+  n = split("0.01 0.025 0.05 0.1 0.15 0.25 0.5 1 2 3 4 5", L, " ")
   for (v = 10; v <= 100; v += 5) L[++n] = v
   if (dir == "up") {
     for (i = 1; i <= n; i++) if (L[i] > p + 0.01) { print L[i]; exit }
