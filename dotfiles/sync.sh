@@ -17,6 +17,8 @@ FILES=(
   "home/.config/fish/config.fish            $HOME/.config/fish/config.fish"
   "home/.config/fish/functions/hermes.fish  $HOME/.config/fish/functions/hermes.fish"
   "home/.config/starship.toml               $HOME/.config/starship.toml"
+  "home/.config/fastfetch/config.jsonc      $HOME/.config/fastfetch/config.jsonc"
+  "home/.config/fastfetch/noctalia-owl.txt  $HOME/.config/fastfetch/noctalia-owl.txt"
   "home/.config/mimeapps.list               $HOME/.config/mimeapps.list"
   "home/.config/qt5ct/qt5ct.conf            $HOME/.config/qt5ct/qt5ct.conf"
   "home/.config/qt6ct/qt6ct.conf            $HOME/.config/qt6ct/qt6ct.conf"

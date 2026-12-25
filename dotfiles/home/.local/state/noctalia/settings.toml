@@ -1,8 +1,8 @@
 config_version = 20
 
 [dock]
-background_opacity = 0.95999997854232788
-icon_saturation = 0.84999998100101948
+background_opacity = 0.9599999785423279
+icon_saturation = 0.8499999810010195
 
 [lockscreen_widgets]
 enabled = true
@@ -76,10 +76,10 @@ source = "wallpaper"
     community_ids = [ "claude-code", "hermes", "karere", "zen-browser" ]
 
 [wallpaper.default]
-path = "/home/kdoma/Pictures/Wallpapers/plane.jpg"
+path = "/home/kdoma/Pictures/Wallpapers/scavengers-3.jpg"
 
 [wallpaper.last]
-path = "/home/kdoma/Pictures/Wallpapers/plane.jpg"
+path = "/home/kdoma/Pictures/Wallpapers/scavengers-3.jpg"
 
 [wallpaper.monitors.eDP-1]
-path = "/home/kdoma/Pictures/Wallpapers/plane.jpg"
+path = "/home/kdoma/Pictures/Wallpapers/scavengers-3.jpg"
