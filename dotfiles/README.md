@@ -32,7 +32,8 @@ new machine run `../install.sh` (see the top-level README); to restore one file,
 | `home/.config/htop/htoprc` | htop: short program names (no full paths), userland threads hidden |
 | `home/.local/share/applications/yazi.desktop` | Yazi launcher entry (file manager) |
 | `etc/greetd/config.toml` | Login screen: greetd running noctalia-greeter |
-| `var/lib/noctalia-greeter/greeter.toml` | Greeter: `allow_empty_password` so Enter + finger logs in (not synced: root-only file) |
+| `etc/pam.d/greetd` | Login PAM: password only, `pam_gnome_keyring` unlocks the keyring with it (no fingerprint here) |
+| `var/lib/noctalia-greeter/greeter.toml` | Greeter settings, defaults only (not synced: root-only file) |
 | `hermes-noctalia.sh` | One-time setup: Hermes Agent skin `noctalia`, rendered by Noctalia's `hermes` template so the TUI matches kitty/the shell |
 | `packages/core.txt` | Curated package list `install.sh` installs by default |
 | `packages/pacman.txt`, `packages/aur.txt` | Explicitly installed packages |

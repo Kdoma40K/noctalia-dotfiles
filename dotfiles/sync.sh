@@ -31,6 +31,7 @@ FILES=(
   "home/.config/zen/profile/chrome/userChrome.css  $ZEN/chrome/userChrome.css"
   "home/.config/zen/profile/chrome/userContent.css $ZEN/chrome/userContent.css"
   "etc/greetd/config.toml                   /etc/greetd/config.toml"
+  "etc/pam.d/greetd                         /etc/pam.d/greetd"
 )
 
 for entry in "${FILES[@]}"; do

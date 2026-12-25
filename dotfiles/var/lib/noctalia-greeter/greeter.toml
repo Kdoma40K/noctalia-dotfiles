@@ -11,9 +11,3 @@
 # [keyboard] layout/variant/options/numlock, [pointer] accel_profile/accel_speed
 # [auth] allow_empty_password (bool), request_timeout (0-3600 seconds; default 60, 0 disables)
 # [clock] enabled/position/time_format/date_format/time_font_size/date_font_size
-
-
-[auth]
-# Enter on an empty field starts PAM -> fingerprint right away (until auto_start_pam ships, greeter PR #183).
-# Typing the password first still works as a fallback.
-allow_empty_password = true

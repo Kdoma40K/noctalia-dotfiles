@@ -23,7 +23,7 @@ follow the same palette.
   Noctalia templates keep **kitty, btop, Qt, Zen Browser and Hermes Agent** on the same palette.
 - **Kitty + fish + starship**: transparent terminal, eza/zoxide/fzf, and a `hermes` wrapper so
   Ctrl+Shift+C copies inside the Hermes TUI.
-- **Login**: greetd + noctalia-greeter, with the fingerprint reader for login, polkit and sudo.
+- **Login**: greetd + noctalia-greeter, password login (unlocks the keyring), fingerprint for polkit, sudo and Bitwarden.
 - **Plugins** (`plugins/`): `telemetry` (quick panel) and `airpods-handoff` (SUPER+SHIFT+A).
 
 ## Install
@@ -58,12 +58,14 @@ Zen Browser's theme is only installed if Zen has been started once, so its profi
 fprintd-enroll
 ```
 
-On my machine `/etc/pam.d/polkit-1`, `sudo` and `greetd` start with `auth sufficient pam_fprintd.so`
-(add that line yourself; the installer doesn't touch PAM), so admin prompts and the login screen take
-your finger. The greeter config sets `allow_empty_password = true`: at login, press **Enter** on the
-empty field and touch the reader (typing your password still works). Once noctalia-greeter ships
-`auto_start_pam` ([PR #183](https://github.com/noctalia-dev/noctalia-greeter/pull/183), merged after
-v1.7.3) even the Enter won't be needed.
+On my machine `/etc/pam.d/polkit-1` and `sudo` start with `auth sufficient pam_fprintd.so`
+(add that line yourself; the installer doesn't touch PAM), so admin prompts take your finger, and so
+does Bitwarden's "unlock with system authentication" (it goes through polkit).
+
+The login screen is **password only** on purpose: GNOME Keyring can only unlock itself at login when
+PAM sees the typed password. A fingerprint login leaves the keyring locked, and apps then ask to create
+a new keyring with a new password. Keep `pam_fprintd` out of `/etc/pam.d/greetd` (copy in
+`dotfiles/etc/pam.d/greetd`).
 
 ## Keys
 
