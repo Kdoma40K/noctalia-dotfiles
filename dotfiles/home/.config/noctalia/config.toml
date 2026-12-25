@@ -188,6 +188,10 @@ community_ids              = []     # fetched from api.noctalia.dev/templates, c
 # output_path = "~/.config/my-app/theme.css"
 # post_hook   = "my-app --reload-theme"
 
+[theme.templates.user.fastfetch]       # owl logo in fastfetch follows the palette
+input_path  = "templates/fastfetch.jsonc"
+output_path = "~/.config/fastfetch/config.jsonc"
+
 # ── Backdrop ──────────────────────────────────────────────────────────────────
 
 [backdrop]

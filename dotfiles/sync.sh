@@ -9,6 +9,7 @@ ZEN="$(ls -d "$HOME"/.config/zen/*.Default\ \(release\) | head -1)"
 # repo path (under dotfiles/)              live path
 FILES=(
   "home/.config/noctalia/config.toml        $HOME/.config/noctalia/config.toml"
+  "home/.config/noctalia/templates/fastfetch.jsonc $HOME/.config/noctalia/templates/fastfetch.jsonc"
   "home/.local/state/noctalia/settings.toml $HOME/.local/state/noctalia/settings.toml"
   "home/.config/hypr/hyprland.lua           $HOME/.config/hypr/hyprland.lua"
   "home/.config/hypr/custom/noctalia-blur.lua $HOME/.config/hypr/custom/noctalia-blur.lua"

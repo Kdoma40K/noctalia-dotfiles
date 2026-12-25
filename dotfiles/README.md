@@ -22,7 +22,7 @@ new machine run `../install.sh` (see the top-level README); to restore one file,
 | `home/.config/fish/config.fish` | Fish shell: starship prompt, eza aliases |
 | `home/.config/fish/functions/hermes.fish` | `hermes` wrapper: sets kitty var `in_hermes` so Ctrl+Shift+C copies the TUI selection |
 | `home/.config/starship.toml` | Starship prompt |
-| `home/.config/fastfetch/` | Fastfetch with the Noctalia owl as ASCII logo |
+| `home/.config/fastfetch/` | Fastfetch with the Noctalia owl as ASCII logo; colors are rendered from the palette by `home/.config/noctalia/templates/fastfetch.jsonc` (edit the template, not `config.jsonc`) |
 | `home/.config/qt5ct/qt5ct.conf`, `qt6ct/qt6ct.conf` | Qt app theming |
 | `home/.config/mimeapps.list` | Default apps |
 | `home/.config/gh/config.yml` | GitHub CLI settings (no tokens) |
