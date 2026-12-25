@@ -136,7 +136,11 @@ hl.window_rule({
     match = { class = "^taskmgr$" },
     workspace = "5 silent",
 })
-hl.workspace_rule({ workspace = "5", on_created_empty = taskmgr })
+hl.on("workspace.created", function(ws)
+    if ws and ws.name == "5" and ws.is_empty then
+        hl.exec_cmd(taskmgr)
+    end
+end)
 
 -- Ignore maximize requests from apps; fix XWayland drag glitches.
 hl.window_rule({ name = "suppress-maximize-events", match = { class = ".*" }, suppress_event = "maximize" })
