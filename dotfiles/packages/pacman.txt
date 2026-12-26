@@ -2,7 +2,6 @@
 adw-gtk-theme
 base
 base-devel
-bitwarden
 bitwarden-cli
 blender
 bluez

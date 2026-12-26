@@ -1,0 +1,6 @@
+[Unit]
+Description=Sort Karere (WhatsApp) downloads into Pictures/WhatsApp and Videos/WhatsApp
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/whatsapp-sort

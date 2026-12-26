@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch Karere (WhatsApp) download folder
+
+[Path]
+DirectoryNotEmpty=%h/Downloads/WhatsApp
+MakeDirectory=yes
+
+[Install]
+WantedBy=default.target

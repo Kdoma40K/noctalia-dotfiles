@@ -5,9 +5,9 @@
     "type": "file",
     "source": "~/.config/fastfetch/noctalia-owl.txt",
     "color": {
-      "1": "#94d2cd",
-      "2": "#b3cbc9",
-      "3": "#d6bdee"
+      "1": "#adccd5",
+      "2": "#bdc8cc",
+      "3": "#d3c0dd"
     },
     "padding": { "top": 1, "left": 1, "right": 3 }
   },

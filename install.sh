@@ -85,7 +85,15 @@ while IFS= read -r -d '' src; do
     *) install_file "$src" "$HOME/$rel" ;;
   esac
 done < <(find "$DOT/home" -type f -print0)
-run chmod +x "$HOME/.local/bin/taskmgr" "$HOME/.local/bin/brightness-step" 2>/dev/null || true
+run chmod +x "$HOME/.local/bin/taskmgr" "$HOME/.local/bin/brightness-step" "$HOME/.local/bin/whatsapp-sort" 2>/dev/null || true
+
+# Media folders: screenshots -> ~/Pictures/Screenshots (Noctalia config), Karere (WhatsApp)
+# downloads staged in ~/Downloads/WhatsApp and sorted into Pictures/WhatsApp + Videos/WhatsApp.
+run mkdir -p "$HOME/Pictures/Screenshots" "$HOME/Pictures/WhatsApp" "$HOME/Videos/WhatsApp" "$HOME/Downloads/WhatsApp"
+run systemctl --user daemon-reload
+run systemctl --user enable --now whatsapp-sort.path || true
+gsettings list-keys io.github.tobagin.karere >/dev/null 2>&1 \
+  && run gsettings set io.github.tobagin.karere download-directory "$HOME/Downloads/WhatsApp" || true
 
 # ── 3. Fonts ─────────────────────────────────────────────────────────────────
 say "Fonts (Departure Mono, JetBrains Mono)"

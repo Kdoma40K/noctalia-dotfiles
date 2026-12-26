@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Sort Karere (WhatsApp) downloads out of the staging folder:
+#   images -> ~/Pictures/WhatsApp, videos -> ~/Videos/WhatsApp, anything else -> ~/Downloads
+# Triggered by whatsapp-sort.path (systemd user unit).
+set -u
+SRC="$HOME/Downloads/WhatsApp"
+PIC="$HOME/Pictures/WhatsApp"
+VID="$HOME/Videos/WhatsApp"
+OTHER="$HOME/Downloads"
+mkdir -p "$SRC" "$PIC" "$VID"
+
+is_partial() { [[ "$1" =~ \.(part|crdownload|download|wkdownload|tmp)$ ]]; }
+
+# Unique destination path (never overwrite)
+dest_for() {
+  local dir=$1 name=$2 base ext n=1 out
+  out="$dir/$name"
+  if [[ -e "$out" ]]; then
+    base="${name%.*}"; ext="${name##*.}"; [[ "$base" == "$name" ]] && ext="" || ext=".$ext"
+    while [[ -e "$dir/$base ($n)$ext" ]]; do ((n++)); done
+    out="$dir/$base ($n)$ext"
+  fi
+  printf '%s' "$out"
+}
+
+for _ in $(seq 1 120); do   # up to ~10 min waiting for in-progress downloads
+  pending=0
+  shopt -s nullglob dotglob
+  for f in "$SRC"/*; do
+    [[ -f "$f" ]] || continue
+    name=$(basename "$f")
+    if is_partial "$name"; then pending=1; continue; fi
+    # skip files still being written (modified in the last 3 s)
+    if (( $(date +%s) - $(stat -c %Y "$f") < 3 )); then pending=1; continue; fi
+    mime=$(file -b --mime-type "$f")
+    case "$mime" in
+      image/*) dir=$PIC ;;
+      video/*) dir=$VID ;;
+      *)       dir=$OTHER ;;
+    esac
+    mv -n -- "$f" "$(dest_for "$dir" "$name")"
+  done
+  (( pending )) || exit 0
+  sleep 5
+done

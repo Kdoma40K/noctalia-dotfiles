@@ -13,7 +13,7 @@ new machine run `../install.sh` (see the top-level README); to restore one file,
 
 | File | What it is |
 |---|---|
-| `home/.config/noctalia/config.toml` | Noctalia shell: frosted glass theme (telemetry plugin removed), bar layout |
+| `home/.config/noctalia/config.toml` | Noctalia shell: frosted glass theme (telemetry plugin removed), bar layout, screenshots saved to `~/Pictures/Screenshots` |
 | `home/.local/state/noctalia/settings.toml` | Noctalia GUI settings (win over config.toml): wallpaper, plugins, templates, dock |
 | `home/.config/hypr/hyprland.lua` | Hyprland: gaps, blur, rules, autostart, env |
 | `home/.config/hypr/custom/noctalia-blur.lua` | Blur layer rules behind Noctalia surfaces |
@@ -28,6 +28,7 @@ new machine run `../install.sh` (see the top-level README); to restore one file,
 | `home/.config/gh/config.yml` | GitHub CLI settings (no tokens) |
 | `home/.config/zen/profile/` | Zen browser glass: `user.js`, `chrome/userChrome.css`, `userContent.css` |
 | `home/.local/bin/brightness-step` | Brightness keys: 5% steps, 1% steps below 5%, floor 1% |
+| `home/.local/bin/whatsapp-sort`, `home/.config/systemd/user/whatsapp-sort.{path,service}` | Karere (WhatsApp) saves to `~/Downloads/WhatsApp`; the path unit sorts images to `~/Pictures/WhatsApp`, videos to `~/Videos/WhatsApp`, other files to `~/Downloads`. Karere's folder is a gsetting (`io.github.tobagin.karere download-directory`), set by `install.sh` |
 | `home/.local/bin/taskmgr` | Task manager on workspace 5: btop in a `taskmgr`-class kitty |
 | `home/.config/btop/btop.conf` | btop: Noctalia colors, transparent background, process list sorted by CPU |
 | `home/.config/htop/htoprc` | htop: short program names (no full paths), userland threads hidden |

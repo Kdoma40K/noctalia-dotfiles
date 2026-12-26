@@ -19,6 +19,8 @@ hl.env("QT_QPA_PLATFORM", "wayland;xcb")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
+-- OpenSSH agent (systemd user ssh-agent.socket); `bwssh <item>` loads Bitwarden keys into it
+hl.env("SSH_AUTH_SOCK", os.getenv("XDG_RUNTIME_DIR") .. "/ssh-agent.socket")
 
 -- ── Autostart ────────────────────────────────────────────────────────────────
 hl.on("hyprland.start", function()
@@ -27,8 +29,6 @@ hl.on("hyprland.start", function()
     -- Password prompts for admin actions (pkexec, e.g. noctalia msg greeter-sync)
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
     hl.exec_cmd("noctalia")
-    -- Runs in the tray so the Firefox extension can unlock with fingerprint
-    hl.exec_cmd("bitwarden-desktop --start-minimized")
     hl.exec_cmd("kdeconnectd")
     -- Hermes gateway + Webapp (127.0.0.1:9120): systemd user service (enabled, linger on) already starts it at boot;
     -- this just makes sure it is up once the session starts. tailscale serve exposes it to the tailnet.
