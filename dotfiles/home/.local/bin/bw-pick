@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""SUPER+P: pick a Bitwarden login with the official `bw` CLI and copy its password.
+
+The master password is asked in a pinentry popup. The bw session key is kept only in
+the kernel keyring and expires after an hour without use. `bw-pick lock` drops it now.
+"""
+import json, os, subprocess, sys, time
+from urllib.parse import unquote
+
+KEY = "bw-pick-session"
+IDLE = "3600"   # seconds the vault stays unlocked after the last use
+CLEAR = 30      # seconds before the clipboard is cleared
+
+
+def run(cmd, **kw):
+    return subprocess.run(cmd, capture_output=True, text=True, **kw)
+
+
+def notify(msg):
+    subprocess.run(["notify-send", "-a", "Passwords", "Passwords", msg])
+
+
+def key_id():
+    r = run(["keyctl", "search", "@u", "user", KEY])
+    return r.stdout.strip() if r.returncode == 0 else None
+
+
+def lock():
+    if k := key_id():
+        run(["keyctl", "unlink", k, "@u"])
+
+
+def bw(args, session=None, **env):
+    e = dict(os.environ, **env)
+    if session:
+        e["BW_SESSION"] = session
+    return run(["bw", *args, "--nointeraction"], env=e, stdin=subprocess.DEVNULL)
+
+
+def ask_password(error):
+    cmds = "SETTITLE Bitwarden\nSETDESC Unlock your Bitwarden vault\nSETPROMPT Master password:\n"
+    if error:
+        cmds += f"SETERROR {error}\n"
+    out = run(["pinentry"], input=cmds + "GETPIN\nBYE\n").stdout
+    return next((unquote(l[2:]) for l in out.split("\n") if l.startswith("D ")), None)
+
+
+def unlock():
+    error = None
+    for _ in range(3):
+        password = ask_password(error)
+        if not password:
+            sys.exit(0)
+        r = bw(["unlock", "--raw", "--passwordenv", "BW_PICK_PASSWORD"], BW_PICK_PASSWORD=password)
+        if r.returncode == 0:
+            return r.stdout.strip()
+        if "not logged in" in r.stderr.lower():
+            notify("Not signed in: finish `bw login` in the terminal, then press SUPER+P.")
+            subprocess.Popen(["kitty", "--hold", "--title", "Bitwarden sign-in", "bw", "login"])
+            sys.exit(1)
+        error = "Unlock failed"
+    notify(r.stderr.strip() or "Unlock failed")
+    sys.exit(1)
+
+
+def items():
+    """Return (session, logins). Unlocks when there is no usable session."""
+    if k := key_id():
+        session = run(["keyctl", "pipe", k]).stdout
+        r = bw(["list", "items"], session)
+        if r.returncode == 0:
+            return session, json.loads(r.stdout)
+        lock()
+    session = unlock()
+    r = bw(["list", "items"], session)
+    if r.returncode != 0:
+        notify(r.stderr.strip() or "Could not read the vault")
+        sys.exit(1)
+    return session, json.loads(r.stdout)
+
+
+def main():
+    if sys.argv[1:] == ["lock"]:
+        return lock()
+    session, vault = items()
+    added = run(["keyctl", "padd", "user", KEY, "@u"], input=session)
+    if added.returncode == 0:
+        run(["keyctl", "timeout", added.stdout.strip(), IDLE])
+
+    logins = {}
+    for item in sorted(vault, key=lambda i: i["name"].lower()):
+        login = item.get("login") or {}
+        if not login.get("password"):
+            continue
+        user = login.get("username")
+        label = base = " ".join(f"{item['name']} ({user})".split() if user else item["name"].split())
+        n = 2
+        while label in logins:
+            label, n = f"{base} #{n}", n + 1
+        logins[label] = login["password"]
+
+    # --cache-file=/dev/null: wofi would otherwise remember which entries were picked.
+    choice = run(["wofi", "--dmenu", "-i", "-p", "Passwords", "--cache-file=/dev/null"],
+                 input="\n".join(logins)).stdout.rstrip("\n")
+    password = logins.get(choice)
+    if password is not None:
+        # --sensitive keeps it out of Noctalia's clipboard history.
+        subprocess.run(["wl-copy", "--sensitive"], input=password, text=True)
+        notify(f"Copied. Clipboard clears in {CLEAR}s.")
+
+    # Refresh from the server for next time, after the menu so it never delays it.
+    bw(["sync"], session)
+
+    if password is not None:
+        time.sleep(CLEAR)
+        if run(["wl-paste", "-n"]).stdout == password:
+            run(["wl-copy", "--clear"])
+
+
+main()
