@@ -157,8 +157,7 @@ local n = "noctalia msg "
 hl.bind("SUPER + A", hl.dsp.exec_cmd(n .. "panel-open launcher"), { description = "Launcher" })
 hl.bind("SUPER + Space", hl.dsp.exec_cmd(n .. "panel-toggle launcher"), { description = "Launcher" })
 hl.bind("SUPER + N", hl.dsp.exec_cmd(n .. "panel-open control-center"), { description = "Control center" })
-hl.bind("SUPER + SHIFT + P", hl.dsp.exec_cmd(n .. "panel-open session"), { description = "Session menu" })
-hl.bind("SUPER + P", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/bw-pick"), { description = "Passwords" })
+hl.bind("SUPER + P", hl.dsp.exec_cmd(n .. "panel-open session"), { description = "Session menu" })
 hl.bind("SUPER + L", hl.dsp.exec_cmd(n .. "session lock"), { description = "Lock" })
 hl.bind("SUPER + comma", hl.dsp.exec_cmd(n .. "settings-toggle"), { description = "Noctalia settings" })
 -- SUPER + / : searchable keybind panel (noctalia plugin kenn/keybind-cheatsheet, if installed).

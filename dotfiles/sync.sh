@@ -25,7 +25,6 @@ FILES=(
   "home/.config/qt6ct/qt6ct.conf            $HOME/.config/qt6ct/qt6ct.conf"
   "home/.config/gh/config.yml               $HOME/.config/gh/config.yml"
   "home/.local/bin/brightness-step          $HOME/.local/bin/brightness-step"
-  "home/.local/bin/bw-pick                  $HOME/.local/bin/bw-pick"
   "home/.local/bin/taskmgr                  $HOME/.local/bin/taskmgr"
   "home/.local/bin/whatsapp-sort            $HOME/.local/bin/whatsapp-sort"
   "home/.config/systemd/user/whatsapp-sort.path    $HOME/.config/systemd/user/whatsapp-sort.path"
