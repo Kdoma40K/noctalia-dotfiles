@@ -59,6 +59,7 @@ noctalia-greeter
 noto-fonts
 noto-fonts-cjk
 noto-fonts-emoji
+obsidian
 pipewire
 pipewire-alsa
 pipewire-jack
@@ -78,6 +79,8 @@ qt6-connectivity
 qt6-tools
 qt6-wayland
 qt6ct
+rbw
+rofi-rbw
 sddm
 seahorse
 slurp
@@ -102,6 +105,7 @@ wireplumber
 wl-clipboard
 wofi
 wpa_supplicant
+wtype
 xdg-desktop-portal-gtk
 xdg-desktop-portal-hyprland
 xdg-utils
