@@ -8,11 +8,7 @@ if [ "${1:-}" = setup ]; then
     read -rp "Bitwarden account email: " email
     rbw config set email "$email" || return
     read -rp "Server URL (Enter for bitwarden.com; EU: https://vault.bitwarden.eu): " url
-    url="${url%/}"
-    case "${url#https://}" in
-      ""|bitwarden.com|vault.bitwarden.com) rbw config unset base_url ;;
-      *) [[ $url == *://* ]] || url="https://$url"; rbw config set base_url "$url" ;;
-    esac || return
+    [ -z "$url" ] || rbw config set base_url "$url" || return
     rbw config set lock_timeout 3600 || return
     echo "Register this device: API key is in the web vault under Settings > Security > Keys."
     rbw register && rbw login && rbw sync
