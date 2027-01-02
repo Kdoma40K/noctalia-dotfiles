@@ -81,8 +81,7 @@ a new keyring with a new password. Keep `pam_fprintd` out of `/etc/pam.d/greetd`
 | SUPER+F / SUPER+D | Fullscreen / maximize |
 | SUPER+1…0, SUPER+SHIFT+1…0 | Go to / move to workspace |
 | SUPER+5 | Task manager (btop: `f` filter, `k` kill) |
-| SUPER+L / SUPER+SHIFT+P | Lock / session menu |
-| SUPER+P | Copy a Bitwarden password (bw) |
+| SUPER+L / SUPER+P | Lock / session menu |
 | ALT+Tab | Window switcher |
 | Print / SUPER+SHIFT+S | Screenshot / region screenshot |
 

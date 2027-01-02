@@ -59,7 +59,6 @@ noctalia-greeter
 noto-fonts
 noto-fonts-cjk
 noto-fonts-emoji
-obsidian
 pipewire
 pipewire-alsa
 pipewire-jack
